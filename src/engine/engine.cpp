@@ -89,6 +89,24 @@ int Engine::init() {
 	basicLightShader.link();
 	shaders["basicLight"] = std::move(basicLightShader);
 
+	Shader skyboxShader;
+	skyboxShader.addSource(loadShaderSource("assets/skybox.vert"), GL_VERTEX_SHADER);
+	skyboxShader.addSource(loadShaderSource("assets/skybox.frag"), GL_FRAGMENT_SHADER);
+	skyboxShader.link();
+	shaders["skybox"] = std::move(skyboxShader);
+
+	Shader transparentShader;
+	transparentShader.addSource(loadShaderSource("assets/transparent.vert"), GL_VERTEX_SHADER);
+	transparentShader.addSource(loadShaderSource("assets/transparent.frag"), GL_FRAGMENT_SHADER);
+	transparentShader.link();
+	shaders["transparent"] = std::move(transparentShader);
+
+	Shader waterShader;
+	waterShader.addSource(loadShaderSource("assets/water.vert"), GL_VERTEX_SHADER);
+	waterShader.addSource(loadShaderSource("assets/water.frag"), GL_FRAGMENT_SHADER);
+	waterShader.link();
+	shaders["water"] = std::move(waterShader);
+
 	clock.reset();
 	
 	input.init(window);
@@ -115,7 +133,11 @@ int Engine::run() {
 		player1.moveVertical(val, this->clock.tickDeltaTime);
 	});
 
-	// Reusable scene objects: red cube resting on a flat green ground plane in a dark void
+	// Reusable skybox: bright sky blue RGB(145, 237, 255)
+	Sky sky;
+	sky.initFromRGB(145, 237, 255);
+
+	// Reusable scene objects: red cube resting on a flat green ground plane
 	world.addEntity(Entity::createCube("RedCube", glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 1.0f, 1.0f), Color::Red));
 	world.addEntity(Entity::createPlane("GroundPlane", glm::vec3(0.0f, -1.0f, 0.0f), glm::vec2(50.0f, 50.0f), Color::Green));
 
@@ -181,11 +203,16 @@ int Engine::run() {
 				model.render();
 			}
 
+			// Render skybox last with GL_LEQUAL so occluded pixels skip fragment shading
+			sky.render(shaders["skybox"], player1.camera.view, player1.camera.projection);
+
 			glfwSwapBuffers(window);
 			clock.save();
 		}
 		glfwPollEvents();
 	}
+
+	sky.destroy();
 	return 1;
 }
 

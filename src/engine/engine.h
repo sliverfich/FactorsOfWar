@@ -14,6 +14,7 @@
 #include "clock.h"
 #include "../graphics/model.h"
 #include "../world/world.h"
+#include "../world/sky.h"
 
 #include "../input/input.h"
 #include "../config/settings.h"
