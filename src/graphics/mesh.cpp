@@ -9,22 +9,26 @@ Mesh::Mesh() {
     gen();
 }
 
-Mesh::Mesh(MeshType shape) {
+Mesh::Mesh(MeshType shape, glm::vec4 color) {
     gen();
+    this->shape = static_cast<short>(shape);
+    bind();
     switch (shape) {
     case MeshType::PLANE:
-        load2Dvertices(Shape::PLANE_VERTICES, Color::Green);
+        this->vertices = load2Dvertices(Shape::PLANE_VERTICES, color);
         this->indices = Shape::PLANE_INDICES;
         break;
     case MeshType::CUBE:
-        load3Dvertices(Shape::CUBE_VERTICES, Color::Green);
+        this->vertices = load3Dvertices(Shape::CUBE_VERTICES, color);
         this->indices = Shape::CUBE_INDICES;
         break;
     case MeshType::PYRAMID:
-        load3Dvertices(Shape::CUBE_VERTICES, Color::Green);
+        this->vertices = load3Dvertices(Shape::CUBE_VERTICES, color);
         this->indices = Shape::CUBE_INDICES;
         break;
     }
+    buffer();
+    attrib();
 }
 
 void Mesh::gen() {
@@ -47,10 +51,13 @@ void Mesh::color(glm::vec4 color) {
 
 std::vector<Vertex> Mesh::load2Dvertices(std::vector<glm::vec3> positions, glm::vec4 color) {
     std::vector<Vertex> allVertices;
-    for (glm::vec3 position : positions) {
-        //push 2 new vertex per position with normal as x then y then z
-        allVertices.push_back(Vertex(position, color, glm::vec3(position[0], 0, 0)));
-        allVertices.push_back(Vertex(position, color, glm::vec3(0, position[1], 0)));
+    for (size_t i = 0; i < positions.size(); ++i) {
+        Vertex v(positions[i], color, glm::vec3(0.0f, 1.0f, 0.0f));
+        v.uv = glm::vec2(
+            (i == 1 || i == 2) ? 1.0f : 0.0f,
+            (i == 2 || i == 3) ? 1.0f : 0.0f
+        );
+        allVertices.push_back(v);
     }
     return allVertices;
 }

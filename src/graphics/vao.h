@@ -7,7 +7,7 @@
 #include <GL/glew.h>
 
 typedef struct VAO {
-	GLuint handle;
+	GLuint handle = 0;
 	
 	void gen();
 	void bind();

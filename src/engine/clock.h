@@ -6,8 +6,13 @@
 #include <GLFW/glfw3.h>
 
 typedef struct Clock {
-    double previousTime;
-    double currentTime;
+    uint64_t tick = 0;
+    double previousTime = 0.0;
+    double currentTime = 0.0;
+    double tickAccumulator = 0.0;
+    double frameAccumulator = 0.0;
+    float deltaTime = 0.0f;
+    float tickDeltaTime = 0.0f;
 
     Clock();
 
@@ -15,6 +20,7 @@ typedef struct Clock {
     void update();
     void save();
 
+    bool isNewTick(double);
     bool isNewFrame(double);
 
 } Clock;

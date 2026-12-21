@@ -1,0 +1,9 @@
+{
+  "name": "FactorsOfWar",
+  "version": "1.0.0",
+  "dependencies": [
+    "glm",
+    "glew",
+    "glfw3"
+  ]
+}

@@ -8,7 +8,8 @@
 
 typedef struct Settings {
 
-    double FPS = 50;
+    double TPS = 60;
+    double FPS = 60;
     float aspect = (float)WINDOW_WIDTH / (float)WINDOW_HEIGHT;
     float sensitivity = 0.1f;
     float speed = 2.0f;

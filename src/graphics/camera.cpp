@@ -8,19 +8,44 @@ Camera::Camera(float aspect) : aspect(aspect) {
 
 }
 
-void Camera::init() {
-	glm::mat4 perspective = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 200.0f);
-	glm::mat4 orthographic = glm::ortho(
-		-1.0f, 1.0f,   // left, right
-		-1.0f, 1.0f,   // bottom, top
-		0.1f, 100.0f     // near, far
-	);
-	projection = perspective;
+void Camera::init(glm::vec3 startPos) {
+	position = startPos;
+	setAspect(aspect);
+	rotate(0.0f, 0.0f);
 }
 
-void Camera::update(Input* input) {
-	yaw += input->mouse.xOffset;
-	pitch += input->mouse.yOffset;
+void Camera::setAspect(float newAspect) {
+	if (newAspect <= 0.0f) return;
+	aspect = newAspect;
+	projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 200.0f);
+}
+
+// TASK change to float speed input
+void Camera::moveFront(float speed) {
+	position += front * speed;
+}
+void Camera::moveBack(float speed) {
+	position += -front * speed;
+}
+void Camera::moveLeft(float speed) {
+	position += -right * speed;
+}
+void Camera::moveRight(float speed) {
+	position += right * speed;
+}
+void Camera::moveUp(float speed) {
+	return;
+}
+void Camera::moveDown(float speed) {
+	return;
+}
+void Camera::roll(float speed) {
+	return;
+}
+
+void Camera::rotate(float xOffset, float yOffset) {
+	yaw += xOffset;
+	pitch += yOffset;
 	if (pitch > 89.0f) pitch = 89.0f;
 	if (pitch < -89.0f) pitch = -89.0f;
 
@@ -32,11 +57,10 @@ void Camera::update(Input* input) {
 	right = glm::normalize(glm::cross(front, up));
 
 
-	position += front * float(input->keyboard.keys[GLFW_KEY_W]);
-	position += -front * float(input->keyboard.keys[GLFW_KEY_S]);
-	position += right * float(input->keyboard.keys[GLFW_KEY_D]);
-	position += -right * float(input->keyboard.keys[GLFW_KEY_A]);
+	updateView();
+}
 
+void Camera::updateView() {
 	view = glm::lookAt(position, position + front, up);
 }
 

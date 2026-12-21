@@ -16,24 +16,22 @@
 #include "../world/world.h"
 
 #include "../input/input.h"
-#include "../graphics/camera.h"
 #include "../config/settings.h"
 #include "util.h"
 
 #include "../graphics/vao.h"
 #include "../graphics/ebo.h"
 
-
+#include "../world/player.h"
+#include "../input/controller.h"
 typedef struct Engine {
 	GLFWwindow* window; // input, event handling, timing, fullscreen, resizing, cursor capture
 	GLFWmonitor* monitor;
 	Input input; // Global
 	Settings settings; // Global
 	Clock clock;
-	Camera camera;
 	World world;
-	
-
+	std::unordered_map<std::string, Controller> controllers = {};
 	std::unordered_map<std::string, Shader> shaders = {};
 
 	Engine();

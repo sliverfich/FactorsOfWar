@@ -10,7 +10,9 @@
 typedef struct Mouse {
     static bool active;
     static bool inWindow;
+    static bool firstMouse;
     static bool leftPressed;
+    static bool leftJustPressed;
     static bool rightPressed;
     static double lastX, lastY;
     static double x, y;

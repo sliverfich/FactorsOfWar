@@ -7,7 +7,7 @@
 #include "../graphics/vertex.h"
 
 typedef struct VBO {
-	GLuint handle;
+	GLuint handle = 0;
 	std::vector<Vertex> vertices;
 
 	void gen();

@@ -14,6 +14,12 @@ void Node::init() {
 
 void Node::setMesh(Mesh* meshPtr) {
 	mesh = meshPtr;
+	useMeshIndex = false;
+}
+
+void Node::setMeshIndex(size_t index) {
+	meshIndex = index;
+	useMeshIndex = true;
 }
 
 #endif

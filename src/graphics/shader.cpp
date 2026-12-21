@@ -8,6 +8,10 @@
 // Loads a GLSL file into const char*
 std::string loadShaderSource(const char* filepath) {
     std::ifstream file(filepath);
+    if (!file.is_open()) {
+        std::cerr << "Failed to open shader file: " << filepath << std::endl;
+        return "";
+    }
 
     std::stringstream buffer;
     buffer << file.rdbuf();
@@ -83,6 +87,7 @@ void Shader::link() {
     for (auto& item : shaders) {
         glDeleteShader(item);
     }
+    shaders.clear();
 }
 void Shader::use() {
     glUseProgram(program);

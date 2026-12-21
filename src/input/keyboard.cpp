@@ -5,7 +5,9 @@
 #include "keyboard.h"
 #include <iostream>
 bool Keyboard::active = false;
-bool Keyboard::keys[GLFW_KEY_LAST] = { false };
+bool Keyboard::currentKeys[GLFW_KEY_LAST + 1] = { false };
+bool Keyboard::previousKeys[GLFW_KEY_LAST + 1] = { false };
+bool Keyboard::consumedKeys[GLFW_KEY_LAST + 1] = { false };
 
 Keyboard::Keyboard() {
 
@@ -17,9 +19,18 @@ void Keyboard::init(GLFWwindow* window) {
     glfwSetCharCallback(window, charCallback);
 }
 
+void Keyboard::tick() {
+    for (int i = 0; i < GLFW_KEY_LAST + 1; i++) {
+        previousKeys[i] = currentKeys[i];    // log
+        consumedKeys[i] = false;             // reset per-tick consumption
+    }
+}
+
 void Keyboard::reset() {
-    for (int i = 0; i < GLFW_KEY_LAST; i++) {
-        keys[i] = false;
+    for (int i = 0; i < GLFW_KEY_LAST + 1; i++) {
+        previousKeys[i] = false;
+        currentKeys[i] = false;
+        consumedKeys[i] = false;
     }
 }
 
@@ -28,16 +39,13 @@ void Keyboard::keyCallback(GLFWwindow* window, int key, int scancode, int action
     if (key < 0 || key >= 1024) return;
 
     // Single press /Functional keys / Interrupts / CANT MISS INPUT
-    if (key >= 32 && key < GLFW_KEY_LAST) {
+    if (key >= 32 && key <= GLFW_KEY_LAST) {
         if (action == GLFW_PRESS) {
-            keys[key] = true;
+            currentKeys[key] = true;
         }
         else if (action == GLFW_RELEASE) {
-            keys[key] = false;
+            currentKeys[key] = false;
         }
-    }
-    if (keys[GLFW_KEY_ESCAPE]) {
-        keys[GLFW_KEY_ESCAPE] = true;
     }
 }
 

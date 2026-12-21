@@ -8,7 +8,7 @@
 #include "vertex.h"
 
 typedef struct EBO {
-	GLuint handle;
+	GLuint handle = 0;
 	std::vector<Vertex> vertices;
 
 	void gen();

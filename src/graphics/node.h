@@ -8,8 +8,10 @@
 
 // CPU Side
 typedef struct Node {
-	Mesh* mesh;
-	Material* material;
+	Mesh* mesh = nullptr;
+	Material* material = nullptr;
+	size_t meshIndex = 0;
+	bool useMeshIndex = true;
 
 	glm::mat4 translation = glm::mat4(1.0f);
 	glm::mat4 rotation = glm::mat4(1.0f);
@@ -21,6 +23,7 @@ typedef struct Node {
 
 	void init();
 	void setMesh(Mesh*);
+	void setMeshIndex(size_t index);
 
 } Node;
 

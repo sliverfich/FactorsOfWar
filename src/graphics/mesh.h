@@ -20,18 +20,17 @@ enum class MeshType {
 
 namespace Shape {
 	inline const std::vector<glm::vec3> PLANE_VERTICES{
-		// Corner positions
-		glm::vec3(-1.0f, 0.0f, 1.0f), // LF, 1
-		glm::vec3(1.0f, 0.0f, 1.0f), // RF, 2
-		glm::vec3(1.0f,  0.0f, -1.0f), // RB, 3
-		glm::vec3(-1.0f,  0.0f, -1.0f), // LB, 4
+		// Corner positions (CCW facing +Y)
+		glm::vec3(-1.0f, 0.0f,  1.0f), // LF, 0
+		glm::vec3( 1.0f, 0.0f,  1.0f), // RF, 1
+		glm::vec3( 1.0f, 0.0f, -1.0f), // RB, 2
+		glm::vec3(-1.0f, 0.0f, -1.0f), // LB, 3
 	};
 
 	inline const std::vector<uint32_t> PLANE_INDICES {
-		// top
-		1, 2, 3,  // LF, RF, RB
-		1, 3, 4,  // LF, RB, LB
-
+		// top (0-indexed, CCW facing +Y)
+		0, 1, 2,  // LF, RF, RB
+		0, 2, 3,  // LF, RB, LB
 	};
 
 	inline const std::vector<glm::vec3> CUBE_VERTICES {
@@ -76,14 +75,14 @@ typedef struct Mesh {
 	VAO vao;
 	VBO vbo;
 	EBO ebo;
-	short shape;
+	short shape = 0;
 	std::vector<Vertex> vertices;
 	std::vector<uint32_t> indices;
 	std::vector<uint32_t> bounds;
 	
 
 	Mesh();
-	Mesh(MeshType);
+	Mesh(MeshType, glm::vec4 color = glm::vec4(0.0f, 1.0f, 0.0f, 1.0f));
 	void gen();
 	void bind(GLenum target = GL_ARRAY_BUFFER, GLenum target2 = GL_ELEMENT_ARRAY_BUFFER);
 	void color(glm::vec4 color);

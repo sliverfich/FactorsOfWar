@@ -3,6 +3,7 @@
 #ifndef FOW_MODEL_H
 #define FOW_MODEL_H
 #include <vector>
+#include "../engine/util.h"
 #include "mesh.h"
 #include "material.h"
 #include "node.h"
@@ -20,9 +21,13 @@ typedef struct Model {
 
 	Model();
 
-	void init();
-	void createNode();
+	void init(MeshType type = MeshType::CUBE, glm::vec4 color = Color::Red);
+	void createNode(size_t meshIndex = 0);
 	void render();
+	glm::mat4 getModelMatrix() const;
+
+	static Model createCube(const glm::vec4& color = Color::Red);
+	static Model createPlane(const glm::vec4& color = Color::Green);
 
 } Model;
 
