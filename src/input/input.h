@@ -107,7 +107,7 @@ typedef struct Input {
     void removeInputMode(InputMode ctx);
 
     // binds Actions to callbacks
-    void bindCallback(ActionID action, ActionBool callback);
+    void bindBoolCallback(ActionID action, ActionBool callback);
     void bindCallback(ActionID action, Action1D callback);
     void bindCallback(ActionID action, Action2D callback);
 

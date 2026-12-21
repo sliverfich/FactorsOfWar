@@ -57,7 +57,7 @@ void Input::removeInputMode(InputMode ctx) {
 }
 
 // Maps keys to actions W = moveForward()
-void Input::bindCallback(ActionID action, ActionBool callback) {
+void Input::bindBoolCallback(ActionID action, ActionBool callback) {
 	boolListeners[action].push_back(std::move(callback));
 }
 
