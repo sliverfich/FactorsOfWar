@@ -194,6 +194,7 @@
     <ClInclude Include="src\input\mouse.h" />
     <ClInclude Include="main.h" />
     <ClInclude Include="src\input\transform.h" />
+    <ClInclude Include="src\ui\buttons.h" />
     <ClInclude Include="src\world\character.h" />
     <ClInclude Include="src\world\entity.h" />
     <ClInclude Include="src\world\player.h" />
