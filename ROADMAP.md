@@ -1,15 +1,21 @@
 # Project Roadmap
 
 ## Overview
-Factors of War will be a tactical, open-world persistent, war strategy sandbox that blends survival, farming, crafting weapons and armor, building forts, commanding small posses, trading with NPCs and other players, managing alliances, raiding other forts, and pvp. Created using Unreal Engine. Available on PC only.
+Factors of War will be a tactical, open-world persistent, war strategy sandbox that blends survival, farming, crafting weapons and armor, building forts, commanding small posses, trading with NPCs and other players, managing alliances, raiding other forts, and pvp. Available on PC only.
 
 ### Principle Qualities
 Single Player and Multiplayer - COD
+
 Blocky Mesh Graphics - Slightly worse than Fortnite rock/ Sea of thieves
+
 Basic lighting visuals
+
 No one is too OP
+
 Endless strategies to win
+
 Creative, Strategy, Reflexes, Politics, Exploration, Building
+
 No micromanaging or grinding
 
 ### Balance needed
