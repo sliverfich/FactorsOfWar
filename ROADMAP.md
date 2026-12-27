@@ -148,7 +148,9 @@ Armored gates and Towers by siege equipment
 
 ## Combat
 Fast combat and accessibility - Fortnite
+
 Classes to choose - warrior/infantry, archer/ranger, healer, scout
+
 Knight, Noble, assassin,
 
 Block and parry
