@@ -123,6 +123,8 @@ int Engine::run() {
 	Controller playerController;
 	playerController.possess(&player1);
 	
+	input.setGameplayMode(player1.isFlying ? InputContext::Flying : InputContext::Walking);
+
 	input.bindCallback(ActionID::Walk, [&player1, this](float x, float y) {
 		player1.walk(glm::vec3(x, 0.0f, y), this->clock.tickDeltaTime);
 	});
@@ -131,6 +133,17 @@ int Engine::run() {
 	});
 	input.bindCallback(ActionID::Prone, [&player1, this](float val) {
 		player1.moveVertical(val, this->clock.tickDeltaTime);
+	});
+	input.bindCallback(ActionID::Fly, [&player1, this](float x, float y) {
+		player1.walk(glm::vec3(x, 0.0f, y), this->clock.tickDeltaTime);
+	});
+	input.bindCallback(ActionID::FlyVertical, [&player1, this](float val) {
+		player1.moveVertical(val, this->clock.tickDeltaTime);
+	});
+	input.bindBoolCallback(ActionID::ToggleFly, [&player1, this](bool pressed) {
+		if (!pressed) return;
+		player1.toggleFlyMode();
+		this->input.setGameplayMode(player1.isFlying ? InputContext::Flying : InputContext::Walking);
 	});
 
 	// Reusable skybox: bright sky blue RGB(145, 237, 255)
@@ -156,11 +169,6 @@ int Engine::run() {
 		clock.update();
 		int ticksProcessed = 0;
 		while (clock.isNewTick(settings.TPS) && ticksProcessed < 5) {
-			// Check rising edge before input.process() calls keyboard.tick()
-			if (input.keyboard.currentKeys[GLFW_KEY_F] && !input.keyboard.previousKeys[GLFW_KEY_F]) {
-				player1.toggleFlyMode();
-			}
-
 			input.process(window, &settings, clock.tickDeltaTime);
 
 			// Update camera look from accumulated mouse delta

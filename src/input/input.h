@@ -5,11 +5,28 @@
 #include <string>
 #include <vector>
 #include <functional>
-#include <map>
+#include <unordered_map>
 #include <algorithm>
 #include "keyboard.h"
 #include "mouse.h"
 #include "../config/settings.h"
+
+enum class InputContext {
+    UI,
+    Walking,
+    Driving,
+    Flying
+};
+
+inline const char* inputContextName(InputContext ctx) {
+    switch (ctx) {
+        case InputContext::UI:      return "UIMode";
+        case InputContext::Walking: return "WalkingMode";
+        case InputContext::Driving: return "DrivingMode";
+        case InputContext::Flying:  return "FlyingMode";
+    }
+    return "UnknownMode";
+}
 
 enum class ActionID {
     Walk,                         // W, -A(swizzle), -S, D(swizzle)
@@ -18,8 +35,16 @@ enum class ActionID {
     Select_Weapon_Key_IA,         // (Scalar)1, 2, 3, 4, 5, 6, 7, 8, 9, 0
     Jump,                         // Spacebar
     Prone,                        // Left Shift
-    Interact,                     // Left Click
-    Fly                           // W, -A(swizzle), -S, D(swizzle), Spacebar, left shift
+    Interact,                     // E / Left Click
+    Fly,                          // W, -A(swizzle), -S, D(swizzle)
+    FlyVertical,                  // Spacebar (+1), Left Shift (-1)
+    Drive,                        // W (+throttle), S (-brake/reverse), D (+steer), A (-steer)
+    Brake,                        // Spacebar (handbrake)
+    ToggleFly,                    // F (switch between Walking and Flying)
+    ToggleMenu,                   // Escape / Click capture (true = entered UI, false = exited UI)
+    UINavigate,                   // W/Up, S/Down, D/Right, A/Left
+    UIConfirm,                    // Enter / Space
+    UICancel                      // Escape
 };
 
 enum class ActionType {
@@ -70,14 +95,16 @@ struct InputMode {
     
     int priority = 0;       // Higher priority contexts evaluate first
     bool consumeInput = true; // Blocks lower-priority contexts from reading the same key
+    bool blocksLowerPriority = false; // Stops evaluation of all lower-priority contexts
 
-    explicit InputMode(std::string modeName, int p = 0) : name(std::move(modeName)), priority(p) {
+    explicit InputMode(std::string modeName = "", int p = 0, bool consume = true, bool blockLower = false)
+        : name(std::move(modeName)), priority(p), consumeInput(consume), blocksLowerPriority(blockLower) {
 
     }
 
     // binds buttons to InputActions
     void bind(int keyCode, InputAction action) {
-        bindings.insert({ keyCode, action });
+        bindings[keyCode] = action;
     }
 
     const std::unordered_map<int, InputAction>& getBindings() const {
@@ -94,7 +121,9 @@ struct InputMode {
 typedef struct Input {
     Keyboard keyboard; // Collects raw input
     Mouse mouse;       // Collects raw input
-    std::vector<InputMode> modes; // Manages a priority-sorted stack of Input Modes
+    std::unordered_map<InputContext, InputMode> registeredModes; // Available contexts by type
+    std::vector<InputMode> modes; // Active priority-sorted stack of Input Modes
+    InputContext activeGameplayMode = InputContext::Walking;
     std::unordered_map<ActionID, std::vector<ActionBool>> boolListeners;
     std::unordered_map<ActionID, std::vector<Action1D>> listeners;
     std::unordered_map<ActionID, std::vector<Action2D>> listeners2D;
@@ -103,8 +132,16 @@ typedef struct Input {
 
     void init(GLFWwindow*);
     void process(GLFWwindow*, Settings*, float);
+    void registerInputMode(InputContext context, InputMode mode);
+    bool activateInputMode(InputContext context);
+    bool deactivateInputMode(InputContext context);
+    bool isInputModeActive(InputContext context) const;
+    void setGameplayMode(InputContext context);
+    InputContext getGameplayMode() const;
     void addInputMode(InputMode ctx);
     void removeInputMode(InputMode ctx);
+    void removeInputMode(const std::string& name);
+    bool hasInputMode(const std::string& name) const;
 
     // binds Actions to callbacks
     void bindBoolCallback(ActionID action, ActionBool callback);
