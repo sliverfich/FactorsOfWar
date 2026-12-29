@@ -25,8 +25,7 @@ Faction identity vs player freedom
 Player skills vs stats
 
 ### PILLARS OF PLAY
-Gather, Build, Fight
-Explore, Farm, Trade
+Scout, Build, Fight, Trade
 
 ### Setting
 Time: 1400-1500s
@@ -168,49 +167,38 @@ Movement and Dodging - Sidesteps, Tactical retreats, no endless dodging
 Punish spamming
 
 ### Weapons
-Weapons wear out and break
-Crush, Chop, Cut
+Wear out and break
 
-Short Melee: Speed, Close Distance
-Knife - Fast, Cut
-Cleaver - Medium, Chop
-Club - Slow, Crush
+| Weapon | Type | Damage | Range | Speed |
+| --- | --- | --- | --- | --- |
 
-Medium Melee: Balance
-Sword - Fast, Cut
-Axe - Medium, Chop
-Mace - Slow, Crush
+| Type   | Stab  | Split    | Smash     | Special    |
+| ------ | ----- | -------- | --------- | ---------- |
+| Melee  | Sword | Halberd  | Mace      | Catchpole  |
+| Thrown | Spear | Axe      | Rock      | Firepot    |
+| Shot   | Bow   | Crossbow | Sling     | Handcannon |
+| Siege  | Ram   | Ballista | Trebuchet | Ladder     |
 
-Long Melee: Power, Keep Distancel
-Spear - Fast, Cut
-Halberd - Medium, Chop
-Hammer - Slow, Crush
-
-Ranged: 
-Bow - Fast, Least Accuracy, Long Range
-Crossbow - Medium, High Accuracy, Medium Range
-Pistol - Slow, Medium Accuracy, Low Range, One Shot
-
-Siege: Require building and resources, can be destroyed
-Battering ram - Point blank, Gates, Commander + 3 soldiers
-Ballista - Short range, Infantry, Commander + 3 soldiers
-Catapult - Medium range, Walls, Commander + 6
-Trebuchet - Long range, Forts, Commander + 9 soldiers
+Siege:
+- Require building and resources
+- Can be destroyed
+- 1, 2, 3 Soldiers + Commander to operate
 
 Shields
 Buckler - Small
 Kite - Medium
 Tower - Large
 
-Rank should be
-Bow, Spear, Sword, others
 
 ### Armor
 Wears out and breaks
 
-Leather - Bad vs Blunt, Ok vs slash, Bad vs pierce               16% maybe 25%
-Chainmail - Good vs blunt, Ok vs slash, Bad vs pierce          50%
-Steel plate - Good vs pierce, Good vs slash, Ok vs pierce     83% maybe 75%
+| Type    | Slash | Stab | Split | Smash |
+| ------- | ----- | ---- | ----- | ----- |
+| Cloth   | 30%   | 10%  | 20%   | 30%   |
+| Leather | 50%   | 30%  | 30%   | 20%   |
+| Chain   | 80%   | 50%  | 50%   | 20%   |
+| Plate   | 90%   | 80%  | 70%   | 40%   |
 
 ### Raiding
 Fort raiding/defense and building - State of Decay/Battlefield sandbags/Minecraft
@@ -253,7 +241,8 @@ Players command squads of ai soldiers. <27 soldiers/mercenaries
 Control armies through War Map Interface
 Soldiers - loyal, longterm, trained through camp or family
 Mercenaries - paid, temporary, skills vary
-Commands - Simple like Hold, Advance, Form shield wall, Flank
+Commands - Simple like Hold(shield wall), Advance, Retreat (Flank is player strategy)
+Formations - Simple line, column, circle
 Promotes tactics like shield wall, archers on battlements, Siege weapon placement, Chokepoint defense.
 Fight automatically or on command
 They are context aware(archer vs wall)
@@ -265,11 +254,16 @@ Army can have morale and loyalty
 Can give command to friendly players, second in command
 Encourages teamwork, politics, betrayal, rank structure
 
-Following, Men-At-Arms, Retinue, Guardians, Champions
+| | Mercenary | Retinue |
+| --- | --- | --- |
+| | Sellsword | Footman |
+| | Skirmisher | Squire |
+| | Veteran | Knight |
+| | Champion | Constable |
 
-Skirmish - 5v5 - 9 NPCs per player
-Raid - 10v10 - 18 NPCs per player
-Siege - 20v20 - 27 NPCs per player
+Skirmish - 5v5 - 4 NPCs per player ( 1 Soldier )
+Raid - 10v10 - 13 NPCs per player ( 1 Knight )
+Siege - 20v20 - 40 NPCs per player ( 1 Marshal )
 
 Infantry - Sword, Shield, Spears
 Archers - Bow, Crossbow
@@ -316,6 +310,7 @@ Factions can set tariffs or offer faction wide trade bonuses
 Political tension between camps
 Global Trade caravans
 Trading should be more personal, not global auction house
+Trade fuels war, escorts and maintenance important
 
 Market stall inside safe areas like forts or farms
 Minecraft like listing where you can choose to transact
@@ -330,26 +325,35 @@ Black markets built outside safe areas
 Smuggled items, Forbidden items, Interfaction trading
 
 ### Transport
-Wagons are main type of transport, Sea of thieves on land
-Wagons could require two people somehow, no solo looters
-More loot slower wagon
+| | Horse | Wagon |
+| --- | --- | --- |
+| Dirt | 
+| Path |
+| Road | 
+| Drivers | 1 | 2 |
+
+Sea of thieves on land- Physical loot, Wagon is main transport
+No solo looters
+More loot, slower wagon
 Some loot heavier than others?
 Different sized wagons? Horses?
 Will be like cars, fast and mobile and carry your inventory and people
 Can be escorted by retinue
-Different speeds on dirt, path, road
 Roads and bridges can be damaged
 Tolls can be made for tax income
-Trade fuels war, escorts and maintenance important
+
 Weather, Treaties, Fairs, Bandits?
-Logistics will be real time an important
-Physical loot like sea of thieves
+Logistics will be real time and important
+
 
 ## Factions
-Factions
 Four factions always at war, but can vote for ceasefire - Last Avatar
-Faction council should be meaningful, strategic co-op between factions, diminishing return, balance is mostly beneficial for all
--Need to balance voting, power struggles, internal ranks
+
+### Council
+Meaningful, strategic co-op between factions, diminishing return, balance is mostly beneficial for all
+
+### Camps
+Need to balance voting, power struggles, internal ranks
 Major powers of the world, Only join camps in your faction, Permanent
 Faction leaders can be NPC or player
 Declare War, Control regions, Set trade policy, Faction wide bonuses for holding territory
@@ -358,63 +362,70 @@ Leaders decided by prestige, land, forts, gold, votes
 Influence decays if not maintained
 Influence should be useful like determining faction goals or making laws
 Council should have roles
-Council could be top 5-10 players
+Council could be top 16 players
 
-Have rank structure of camps inside faction
 
-Fighting:
-Fighter - Strength
-Ranger - Speed
-Rogue - Stealth
+Combat Role:
+Infantry - Strength
+Archer - Stealth
+Cavalry - Speed
+Siege - Stamina
 
-Gathering:
-Farmer - Stamina
-Hunter - Precision
+Economy Role:
+Farmer - Resilience
+Builder - Precision
+Trader - Charisma
 Apothecary - Intelligence
 
-Economy:
-Builder - Willpower
-Sailor - Resilience
-Trader - Charisma
-
 ### Bloodline
-Character is just another heir in a bloodline and respawns as such.
+Player profile, Legacy = Level
+Current Character is just another heir in a bloodline and respawns as such. Has Glory instead
 Bloodline is what levels up - Combat prowess, Political Status, Crafting expertise, Leadership opportunities, Cosmetic upgrades(banners, engravings, heraldry), Skill bonuses
-Renown or prestige affects diplomacy and influence.
+Legacy affects diplomacy and influence.
 Bloodline is part of a faction and can only join camps of that faction
 Death is meaningful but not punishing
+Inactivity slowly drains legacy?, capped so you dont lose everything
 
-Prestige not Levels - earned from mainly war/combat + trade and politics
+Legacy points earned from mainly war/combat, trade, and politics
 Also earned from participation/success in sieges, defenses, duels, war efforts, achievements
 
-Current character can level up 3-5 times but resets when you die
+Current character can level up individual Glory 4 times but resets when you die
 Choose which ones to pass down
 Some traits decay over generations
 
-Permanent prestige and knowledge in bloodline instead
+Permanent legacy and knowledge in bloodline instead
 
-Maybe instead of level up > buff, level up > less debuff
-With prestige less mistakes, misses, and debuffs. Get closer to COD perfect aim.
+Maybe instead of level up -> buff, level up -> less debuff
+With legacy less mistakes, misses, and debuffs. Get closer and closer to COD perfect aim.
 
-Possible prestige bennies
+Possible legacy benefits
 -Tax bonus, Cheaper/more mercs, Faction influence, Titles, Weapon proficiency, Siege construction, Trade negotiation, leadership bonus, Voting weight, Banners, Formations are better
 
+| Legacy | Glory |
+| --- | --- |
+| Permanent |
+
 ### Camps
-Camps are groups of up to 18 players inside the 4 factions
-Camps own forts, Control local resources, Schedule raids
-Have rank structure inside camps
-Leader
-Officer
-Member
-Recruit
+Rank structure inside faction
+Groups of up to 18 players inside the 4 factions
+Own forts, Control local resources, Schedule raids
+Can be overthrown internally if leader fails
 Semi independent from faction
-Camps can be overthrown internally if leader fails
 Player driven politics
 
+Can Own:
 Forts - Main capture point
 Village - Generate taxes/resources
 Watchtowers - Spot enemies
 Mines, lumberyard, farms - Resource production
+
+| Rank |
+| --- |
+| Leader |
+| Officer |
+| Member |
+| Recruit |
+
 
 ## Politics
 Structured political ladders give non-PVP players value
