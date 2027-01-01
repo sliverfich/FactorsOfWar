@@ -34,7 +34,12 @@ enum class ActionID {
     Fire,                         // Left Mouse Button
     Select_Weapon_Key_IA,         // (Scalar)1, 2, 3, 4, 5, 6, 7, 8, 9, 0
     Jump,                         // Spacebar
-    Prone,                        // Left Shift
+    Prone,                        // Crawl/Prone (reserved)
+    Sprint,                       // Left Shift (hold in Walking)
+    ToggleSprint,                 // Left Ctrl (toggle run in Walking; resets when stopping)
+    Crouch,                       // C (reserved hold crouch)
+    ToggleCrouch,                 // C (toggle crouch in Walking)
+    ToggleCamera,                 // V (cycle FirstPerson / ThirdPerson / MapOverview)
     Interact,                     // E / Left Click
     Fly,                          // W, -A(swizzle), -S, D(swizzle)
     FlyVertical,                  // Spacebar (+1), Left Shift (-1)

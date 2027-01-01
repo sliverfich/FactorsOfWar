@@ -15,7 +15,10 @@
 enum class MeshType {
 	PLANE,
 	CUBE,
-	PYRAMID
+	PYRAMID,
+	CYLINDER,
+	CONE,
+	SPHERE
 };
 
 namespace Shape {
@@ -84,6 +87,8 @@ typedef struct Mesh {
 	Mesh();
 	Mesh(MeshType, glm::vec4 color = glm::vec4(0.0f, 1.0f, 0.0f, 1.0f));
 	void gen();
+	void destroy();
+	void upload(std::vector<Vertex> verts, std::vector<uint32_t> inds);
 	void bind(GLenum target = GL_ARRAY_BUFFER, GLenum target2 = GL_ELEMENT_ARRAY_BUFFER);
 	void color(glm::vec4 color);
 	std::vector<Vertex> load2Dvertices(std::vector<glm::vec3> positions, glm::vec4 color);

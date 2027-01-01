@@ -158,6 +158,7 @@
     <ClCompile Include="src\world\entity.cpp" />
     <ClCompile Include="src\world\player.cpp" />
     <ClCompile Include="src\world\sky.cpp" />
+    <ClCompile Include="src\world\terrain.cpp" />
     <ClCompile Include="src\world\world.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -199,6 +200,7 @@
     <ClInclude Include="src\world\entity.h" />
     <ClInclude Include="src\world\player.h" />
     <ClInclude Include="src\world\sky.h" />
+    <ClInclude Include="src\world\terrain.h" />
     <ClInclude Include="src\world\world.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

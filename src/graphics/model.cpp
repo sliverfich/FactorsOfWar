@@ -49,4 +49,28 @@ Model Model::createPlane(const glm::vec4& color) {
 	return model;
 }
 
+Model Model::createPyramid(const glm::vec4& color) {
+	Model model;
+	model.init(MeshType::PYRAMID, color);
+	return model;
+}
+
+Model Model::createCylinder(const glm::vec4& color) {
+	Model model;
+	model.init(MeshType::CYLINDER, color);
+	return model;
+}
+
+Model Model::createCone(const glm::vec4& color) {
+	Model model;
+	model.init(MeshType::CONE, color);
+	return model;
+}
+
+Model Model::createSphere(const glm::vec4& color) {
+	Model model;
+	model.init(MeshType::SPHERE, color);
+	return model;
+}
+
 #endif

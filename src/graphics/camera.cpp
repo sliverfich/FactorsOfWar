@@ -17,7 +17,26 @@ void Camera::init(glm::vec3 startPos) {
 void Camera::setAspect(float newAspect) {
 	if (newAspect <= 0.0f) return;
 	aspect = newAspect;
-	projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 200.0f);
+	projection = glm::perspective(glm::radians(45.0f), aspect, 0.2f, 2200.0f);
+}
+
+void Camera::cycleMode() {
+	switch (mode) {
+		case CameraMode::FirstPerson:
+			mode = CameraMode::ThirdPerson;
+			break;
+		case CameraMode::ThirdPerson:
+			mode = CameraMode::MapOverview;
+			break;
+		case CameraMode::MapOverview:
+			mode = CameraMode::FirstPerson;
+			break;
+	}
+}
+
+void Camera::lookAtTarget(const glm::vec3& eyePos, const glm::vec3& targetPos) {
+	position = eyePos;
+	view = glm::lookAt(eyePos, targetPos, up);
 }
 
 // TASK change to float speed input

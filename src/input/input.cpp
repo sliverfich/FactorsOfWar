@@ -39,21 +39,27 @@ void Input::init(GLFWwindow* window) {
 
 	// Walking context
 	InputMode walkingMode(inputContextName(InputContext::Walking), 1, true, false);
-	InputAction walkForward  = { ActionID::Walk,      ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    false, false };
-	InputAction walkBackward = { ActionID::Walk,      ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    true,  false };
-	InputAction walkRight    = { ActionID::Walk,      ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    false, true  };
-	InputAction walkLeft     = { ActionID::Walk,      ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    true,  true  };
-	InputAction jump         = { ActionID::Jump,      ActionType::Axis1D,  TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
-	InputAction prone        = { ActionID::Prone,     ActionType::Axis1D,  TriggerEvent::Triggered, TriggerCondition::Down,    true,  false };
-	InputAction interact     = { ActionID::Interact,  ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
-	InputAction toggleFly    = { ActionID::ToggleFly, ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
+	InputAction walkForward  = { ActionID::Walk,         ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    false, false };
+	InputAction walkBackward = { ActionID::Walk,         ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    true,  false };
+	InputAction walkRight    = { ActionID::Walk,         ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    false, true  };
+	InputAction walkLeft     = { ActionID::Walk,         ActionType::Axis2D,  TriggerEvent::Triggered, TriggerCondition::Down,    true,  true  };
+	InputAction jump         = { ActionID::Jump,         ActionType::Axis1D,  TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
+	InputAction sprint       = { ActionID::Sprint,       ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Down,    false, false };
+	InputAction toggleSprint = { ActionID::ToggleSprint, ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
+	InputAction toggleCrouch = { ActionID::ToggleCrouch, ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
+	InputAction toggleCamera = { ActionID::ToggleCamera, ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
+	InputAction interact     = { ActionID::Interact,     ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
+	InputAction toggleFly    = { ActionID::ToggleFly,    ActionType::Digital, TriggerEvent::Triggered, TriggerCondition::Pressed, false, false };
 
 	walkingMode.bind(GLFW_KEY_W, walkForward);
 	walkingMode.bind(GLFW_KEY_S, walkBackward);
 	walkingMode.bind(GLFW_KEY_D, walkRight);
 	walkingMode.bind(GLFW_KEY_A, walkLeft);
 	walkingMode.bind(GLFW_KEY_SPACE, jump);
-	walkingMode.bind(GLFW_KEY_LEFT_SHIFT, prone);
+	walkingMode.bind(GLFW_KEY_LEFT_SHIFT, sprint);
+	walkingMode.bind(GLFW_KEY_LEFT_CONTROL, toggleSprint);
+	walkingMode.bind(GLFW_KEY_C, toggleCrouch);
+	walkingMode.bind(GLFW_KEY_V, toggleCamera);
 	walkingMode.bind(GLFW_KEY_E, interact);
 	walkingMode.bind(GLFW_KEY_F, toggleFly);
 
@@ -70,6 +76,7 @@ void Input::init(GLFWwindow* window) {
 	drivingMode.bind(GLFW_KEY_D, driveRight);
 	drivingMode.bind(GLFW_KEY_A, driveLeft);
 	drivingMode.bind(GLFW_KEY_SPACE, handbrake);
+	drivingMode.bind(GLFW_KEY_V, toggleCamera);
 	drivingMode.bind(GLFW_KEY_E, interact);
 
 	// Flying context
@@ -87,6 +94,7 @@ void Input::init(GLFWwindow* window) {
 	flyingMode.bind(GLFW_KEY_A, flyLeft);
 	flyingMode.bind(GLFW_KEY_SPACE, flyUp);
 	flyingMode.bind(GLFW_KEY_LEFT_SHIFT, flyDown);
+	flyingMode.bind(GLFW_KEY_V, toggleCamera);
 	flyingMode.bind(GLFW_KEY_F, toggleFly);
 
 	registerInputMode(InputContext::UI, std::move(uiMode));

@@ -15,6 +15,9 @@ uniform vec3 shallowColor;
 uniform vec3 deepColor;
 uniform float alpha;
 uniform float time;
+uniform vec3 fogColor;
+uniform float fogStart;
+uniform float fogEnd;
 
 void main()
 {
@@ -64,5 +67,14 @@ void main()
     float foam = smoothstep(0.65, 1.0, vWaveHeight);
     color = mix(color, vec3(0.92, 0.97, 1.0), foam * 0.3);
 
-    FragColor = vec4(color, clamp(finalAlpha + fresnel * 0.15, 0.0, 1.0));
+    float outAlpha = clamp(finalAlpha + fresnel * 0.15, 0.0, 1.0);
+    if (fogEnd > fogStart) {
+        float dist = length(FragPos - viewPos);
+        float fogFactor = clamp((dist - fogStart) / (fogEnd - fogStart), 0.0, 1.0);
+        fogFactor = fogFactor * fogFactor * (3.0 - 2.0 * fogFactor);
+        color = mix(color, fogColor, fogFactor);
+        outAlpha = mix(outAlpha, 1.0, fogFactor * 0.85);
+    }
+
+    FragColor = vec4(color, outAlpha);
 }

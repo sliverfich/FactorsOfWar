@@ -28,6 +28,10 @@ typedef struct Model {
 
 	static Model createCube(const glm::vec4& color = Color::Red);
 	static Model createPlane(const glm::vec4& color = Color::Green);
+	static Model createPyramid(const glm::vec4& color = Color::Gray);
+	static Model createCylinder(const glm::vec4& color = Color::Orange);
+	static Model createCone(const glm::vec4& color = Color::Green);
+	static Model createSphere(const glm::vec4& color = Color::Yellow);
 
 } Model;
 

@@ -9,6 +9,10 @@ out vec4 FragColor;
 
 uniform vec3 lightPos;
 uniform vec3 lightColor;
+uniform vec3 viewPos;
+uniform vec3 fogColor;
+uniform float fogStart;
+uniform float fogEnd;
 
 void main()
 {
@@ -23,8 +27,15 @@ void main()
     float diff = max(dot(norm, lightDir), 0.0);
 
     // ambient so object stays readable when facing away from the light
-    vec3 ambient = 0.2 * vColor.rgb;
+    vec3 ambient = 0.26 * vColor.rgb;
     vec3 result = ambient + diff * lightColor * vColor.rgb;
+
+    if (fogEnd > fogStart) {
+        float dist = length(FragPos - viewPos);
+        float fogFactor = clamp((dist - fogStart) / (fogEnd - fogStart), 0.0, 1.0);
+        fogFactor = fogFactor * fogFactor * (3.0 - 2.0 * fogFactor);
+        result = mix(result, fogColor, fogFactor);
+    }
 
     FragColor = vec4(result, vColor.a);
 }

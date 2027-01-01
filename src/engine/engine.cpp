@@ -111,14 +111,13 @@ int Engine::init() {
 	
 	input.init(window);
 	world = World();
-	std::cout << "Controls: Mouse look | WASD move | Space up/jump | Left Shift down | F toggle Fly/Walk | ESC release cursor | Click capture cursor\n";
+	std::cout << "Controls: Mouse look | WASD move | Shift hold sprint / Fly down | Ctrl toggle run | C crouch | Space jump/up | V camera | F fly | ESC menu | Click capture\n";
 	return 1;
 }
 // TASK Add GameMode, GameInstance, Pawn and Actor Class, PlayerState
 int Engine::run() {
 	Player player1;
 	player1.camera.setAspect(settings.aspect);
-	player1.init();
 
 	Controller playerController;
 	playerController.possess(&player1);
@@ -131,8 +130,23 @@ int Engine::run() {
 	input.bindCallback(ActionID::Jump, [&player1, this](float val) {
 		player1.moveVertical(val, this->clock.tickDeltaTime);
 	});
-	input.bindCallback(ActionID::Prone, [&player1, this](float val) {
-		player1.moveVertical(val, this->clock.tickDeltaTime);
+	input.bindBoolCallback(ActionID::Sprint, [&player1](bool pressed) {
+		player1.setSprintIntent(pressed);
+	});
+	input.bindBoolCallback(ActionID::ToggleSprint, [&player1](bool pressed) {
+		if (!pressed) return;
+		player1.toggleSprint();
+	});
+	input.bindBoolCallback(ActionID::Crouch, [&player1](bool pressed) {
+		player1.setCrouchIntent(pressed);
+	});
+	input.bindBoolCallback(ActionID::ToggleCrouch, [&player1](bool pressed) {
+		if (!pressed) return;
+		player1.toggleCrouch();
+	});
+	input.bindBoolCallback(ActionID::ToggleCamera, [&player1](bool pressed) {
+		if (!pressed) return;
+		player1.toggleCameraMode();
 	});
 	input.bindCallback(ActionID::Fly, [&player1, this](float x, float y) {
 		player1.walk(glm::vec3(x, 0.0f, y), this->clock.tickDeltaTime);
@@ -150,15 +164,37 @@ int Engine::run() {
 	Sky sky;
 	sky.initFromRGB(145, 237, 255);
 
-	// Reusable scene objects: red cube resting on a flat green ground plane
-	world.addEntity(Entity::createCube("RedCube", glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 1.0f, 1.0f), Color::Red));
-	world.addEntity(Entity::createPlane("GroundPlane", glm::vec3(0.0f, -1.0f, 0.0f), glm::vec2(50.0f, 50.0f), Color::Green));
+	// Skyrim-scale chunked terrain (6144 m x 6144 m, ~37.75 km^2) driven by assets/map.png
+	Terrain terrain(1453u);
+	world.terrain = &terrain;
+	terrain.init(glm::vec3(0.0f, 0.0f, 6.0f), "assets/map.png");
 
-	glm::vec3 sceneLightPos(6.0f, 12.0f, 8.0f);
+	float spawnGroundY = terrain.getMeshHeight(0.0f, 6.0f);
+	player1.position = glm::vec3(0.0f, spawnGroundY + player1.standingEyeHeight + 0.5f, 6.0f);
+	player1.camera.yaw = -90.0f;
+	player1.camera.pitch = -5.0f;
+	player1.init();
+
+	std::cout << "[World] Size: " << Terrain::WORLD_SIZE << "x" << Terrain::WORLD_SIZE
+	          << " m (~37.75 km^2) | Spawn biome: " << biomeName(terrain.getBiome(0.0f, 6.0f)) << "\n";
+
+	// Landmark cube resting squarely on terrain surface at origin
+	float cubeGroundY = terrain.getMeshHeight(0.0f, 0.0f);
+	world.addEntity(Entity::createCube("RedCube", glm::vec3(0.0f, cubeGroundY + 1.0f, 0.0f), glm::vec3(1.0f, 1.0f, 1.0f), Color::Red));
+
+	glm::vec3 sceneLightPos(1200.0f, 1600.0f, 900.0f);
+	glm::vec3 sceneLightColor(1.0f, 0.98f, 0.94f);
+	glm::vec3 horizonFogColor(145.0f / 255.0f, 237.0f / 255.0f, 1.0f);
+	constexpr float fogStart = 520.0f;
+	constexpr float fogEnd = 1650.0f;
 
 	// Gets the location of a variable within the currently bound OpenGL shader program
 	GLint lightPosition = glGetUniformLocation(shaders["basicLight"].program, "lightPos");
 	GLint lightColor = glGetUniformLocation(shaders["basicLight"].program, "lightColor");
+	GLint basicLightViewPos = glGetUniformLocation(shaders["basicLight"].program, "viewPos");
+	GLint basicLightFogColor = glGetUniformLocation(shaders["basicLight"].program, "fogColor");
+	GLint basicLightFogStart = glGetUniformLocation(shaders["basicLight"].program, "fogStart");
+	GLint basicLightFogEnd = glGetUniformLocation(shaders["basicLight"].program, "fogEnd");
 
 	GLint basicLightModel = glGetUniformLocation(shaders["basicLight"].program, "model");
 	GLint basicLightView = glGetUniformLocation(shaders["basicLight"].program, "view");
@@ -174,9 +210,10 @@ int Engine::run() {
 			// Update camera look from accumulated mouse delta
 			player1.look(input.mouse.xOffset, input.mouse.yOffset);
 
-			// Update world physics/collisions and player state
+			// Update world physics/collisions, player state, and terrain streaming
 			world.update(clock.tickDeltaTime);
 			player1.update(clock.tickDeltaTime, world);
+			terrain.update(player1.position);
 
 			++ticksProcessed;
 		}
@@ -191,17 +228,31 @@ int Engine::run() {
 
 			shaders["basicLight"].use();
 
-			// Upload shared camera & lighting uniforms BEFORE drawing objects
+			// Upload shared camera, lighting, and horizon fog uniforms BEFORE drawing objects
 			glUniformMatrix4fv(basicLightView, 1, GL_FALSE, glm::value_ptr(player1.camera.view));
 			glUniformMatrix4fv(basicLightProjection, 1, GL_FALSE, glm::value_ptr(player1.camera.projection));
 			glUniform3fv(lightPosition, 1, glm::value_ptr(sceneLightPos));
-			glUniform3f(lightColor, 1.0f, 1.0f, 1.0f);
+			glUniform3fv(lightColor, 1, glm::value_ptr(sceneLightColor));
+			glUniform3fv(basicLightViewPos, 1, glm::value_ptr(player1.camera.position));
+			glUniform3fv(basicLightFogColor, 1, glm::value_ptr(horizonFogColor));
+			glUniform1f(basicLightFogStart, fogStart);
+			glUniform1f(basicLightFogEnd, fogEnd);
+
+			// Render streamed terrain chunks, distant overview mesh, and resource deposit nodes
+			terrain.renderOpaque(basicLightModel, player1.camera.position);
 
 			// Render reusable Entities
 			for (Entity& entity : world.entities) {
 				glm::mat4 modelMat = entity.getModelMatrix();
 				glUniformMatrix4fv(basicLightModel, 1, GL_FALSE, glm::value_ptr(modelMat));
 				entity.render();
+			}
+
+			// Render player body in Third Person and Map Overview modes
+			if (player1.camera.mode != CameraMode::FirstPerson) {
+				glm::mat4 playerModelMat = player1.model.getModelMatrix();
+				glUniformMatrix4fv(basicLightModel, 1, GL_FALSE, glm::value_ptr(playerModelMat));
+				player1.model.render();
 			}
 
 			// Render standalone Models (if any were added directly)
@@ -211,8 +262,21 @@ int Engine::run() {
 				model.render();
 			}
 
-			// Render skybox last with GL_LEQUAL so occluded pixels skip fragment shading
+			// Render skybox with GL_LEQUAL so occluded pixels skip fragment shading
 			sky.render(shaders["skybox"], player1.camera.view, player1.camera.projection);
+
+			// Render animated sea-level river/ocean water blended over terrain and sky
+			terrain.renderWater(
+				shaders["water"],
+				player1.camera.view,
+				player1.camera.projection,
+				player1.camera.position,
+				sceneLightPos,
+				sceneLightColor,
+				horizonFogColor,
+				fogStart,
+				fogEnd,
+				static_cast<float>(glfwGetTime()));
 
 			glfwSwapBuffers(window);
 			clock.save();
@@ -220,6 +284,8 @@ int Engine::run() {
 		glfwPollEvents();
 	}
 
+	world.terrain = nullptr;
+	terrain.destroy();
 	sky.destroy();
 	return 1;
 }
